@@ -1,0 +1,23 @@
+
+
+@if (targetHotel) {
+  <h2>{{ targetHotel.name }}</h2>
+  <p>評分: {{ targetHotel.rating }} / 位置: {{ targetHotel.location }}</p>
+  <img [src]="targetHotel.imageUrl" [alt]="targetHotel.name" style="max-width: 300px;">
+
+  <hr>
+
+  <h3>可訂房型列表 ({{ rooms.length }} 個)</h3>
+  
+  @for (room of rooms; track room.room_id) {
+    <div>
+      <h4>{{ room.name }}</h4>
+      <p>價格: {{ room.price | currency:'NTD' }}</p>
+      </div>
+  } @empty {
+    <p>此飯店目前沒有可預訂的房型。</p>
+  }
+
+} @else {
+  <p>正在載入或未找到飯店資訊...</p>
+}

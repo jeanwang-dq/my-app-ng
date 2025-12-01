@@ -1,6 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { Header } from './components/header/header';
+
 
 
 
@@ -9,11 +11,13 @@ import { Header } from './components/header/header';
     Header
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    RouterModule
   ],
   exports: [
     Header,
-    CommonModule
+    CommonModule,
+    RouterModule
   ]
 })
 export class SharedModule { }

@@ -4,18 +4,23 @@ import { BrowserModule, provideClientHydration, withEventReplay } from '@angular
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Home } from './home/home';
+import { HotelList } from './pages/hotel-list/hotel-list';
 import { SharedModule } from './shared/shared-module';
+import { RoomList } from './pages/room-list/room-list';
+
 
 @NgModule({
   declarations: [
     App,
     Home,
+    HotelList,
+    RoomList,
     
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    SharedModule
+    SharedModule,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
