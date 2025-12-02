@@ -1,0 +1,27 @@
+<div class="room-type-card">
+    <div class="room-header">
+        <div class="room-image-container">
+            <img [src]="roomData.imageUrl" [alt]="roomData.name" class="room-image">
+        </div>
+
+        <div class="room-info">
+            <h2>{{ roomData.name }}</h2>
+            <div class="room-details">
+                <p><i class="fas fa-users"></i> 2位大人 & 1位兒童(0-5歲)</p>
+                <p><i class="fas fa-ban"></i> 此飯店不接待嬰幼兒(未滿1歲)入住</p>
+                <p><i class="fas fa-bed"></i> 1張雙人床</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="plans-list">
+        @for (plan of roomData.plans; track plan.plan_id) {
+            <app-plan-option 
+                [planData]="plan" 
+                [roomId]="roomData.room_id"
+                (planSelected)="handlePlanSelection($event)"
+            ></app-plan-option>
+        }
+    </div>
+</div>

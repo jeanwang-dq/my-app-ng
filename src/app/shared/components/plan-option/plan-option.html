@@ -1,0 +1,29 @@
+<div class="plan-option-card">
+    <div class="plan-header">
+        <span class="plan-type">{{ planData.plan_name }}</span> <span class="best-value-tag">最佳選擇</span> </div>
+
+    <div class="plan-details">
+        <p class="plan-inclusion"><i class="fas fa-check-circle"></i> {{ planData.description }}</p>
+        <p class="cancellation-policy"><i class="fas fa-calendar-check"></i> 2024年12月25日前可免費取消</p>
+        <p class="meals-included"><i class="fas fa-utensils"></i> 含早餐</p> <a href="#" class="show-more">顯示更多 <i class="fas fa-chevron-down"></i></a>
+    </div>
+
+    <div class="plan-action">
+        <div class="price-info">
+            <span class="discount-tag">今日享3.1折</span> 
+            <span class="original-price">TWD {{ 12866 | number:'1.0-0' }}</span>
+            <span class="final-price">TWD {{ planData.final_price | number:'1.0-0' }}</span>
+            <span class="price-note">每晚價格(含稅)</span>
+        </div>
+        
+        <div class="selection-controls">
+            <label for="quantity-{{planData.plan_id}}" class="sr-only">房數</label>
+            <select id="quantity-{{planData.plan_id}}" class="quantity-select" [(ngModel)]="selectedQuantity">
+                @for (q of [1,2,3,4,5]; track q) {
+                    <option [value]="q">{{ q }}</option>
+                }
+            </select>
+            <button class="select-btn" (click)="selectPlan()">選擇</button>
+        </div>
+    </div>
+</div>

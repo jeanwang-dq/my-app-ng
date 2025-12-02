@@ -6,7 +6,7 @@ import { App } from './app';
 import { Home } from './home/home';
 import { HotelList } from './pages/hotel-list/hotel-list';
 import { SharedModule } from './shared/shared-module';
-import { RoomList } from './pages/room-list/room-list';
+import { HotelDetail } from './pages/hotel-detail/hotel-detail';
 
 
 @NgModule({
@@ -14,8 +14,7 @@ import { RoomList } from './pages/room-list/room-list';
     App,
     Home,
     HotelList,
-    RoomList,
-    
+    HotelDetail,
   ],
   imports: [
     BrowserModule,

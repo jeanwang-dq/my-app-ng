@@ -12,8 +12,15 @@ export interface IHotel {
 export interface IRooms {
   room_id: number;
   name: string;
-  price: number;
+  // price: number;
   imageUrl: string;
+  plans: IPlan[];
 
+}
+export interface IPlan{
+  plan_id: number;
+  plan_name: string;
+  description: string;
+  final_price: number;
 }
 

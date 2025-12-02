@@ -32,7 +32,7 @@ export class HotelList implements OnInit, OnDestroy {
   // }
 
   goToRoom(hotel_id: string) {
-    this.router.navigate(['/', 'room', hotel_id]);
+    this.router.navigate(['/', 'hotel', hotel_id]);
     console.log('goToRoom btn clicked!')
   }
   
