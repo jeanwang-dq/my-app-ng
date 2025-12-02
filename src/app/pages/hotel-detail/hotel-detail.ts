@@ -3,10 +3,12 @@ import { HotelService } from '../../service/hotelService';
 import { IHotel, IRooms, IPlan} from '../../interface/IHotelList';
 import { ActivatedRoute, Router } from '@angular/router';
 
+
+// 定義：被選擇的方案
 interface SelectionResult {
     roomId: number;
     plan: IPlan;
-    quantity: number; // 假設方案選擇也包含數量
+    quantity: number; 
 }
 
 @Component({
@@ -17,7 +19,6 @@ interface SelectionResult {
 })
 
 
-
 export class HotelDetail implements OnInit, OnDestroy { 
   private HotelService = inject(HotelService); //載入HotelService
   private route = inject(ActivatedRoute);
@@ -26,25 +27,24 @@ export class HotelDetail implements OnInit, OnDestroy {
   hotelId: string | null = null;
   targetHotel: IHotel | null = null;
   rooms: IRooms[] = [];
+  cart: SelectionResult[] = [];
+
+  cartList: SelectionResult[] = [];
   
   constructor() {}
 
   ngOnInit(): void {
     // 呼叫獲取資料的函式
     this.getHotelDetails(); 
+    this.getLocalStorage()
   }
   getHotelDetails(): void {
-    // 1. 從路由參數中獲取 'id' (在路由配置中定義為 :id)
-    this.hotelId = this.route.snapshot.paramMap.get('id'); //使用快照
+    this.hotelId = this.route.snapshot.paramMap.get('id'); // 路由參數中獲取 'id' 
 
     if (this.hotelId) {
-      // 2. 根據 hotelId 呼叫服務獲取飯店詳情
-      this.targetHotel = this.HotelService.getTargethotel(this.hotelId);
-      
-      // 3. 根據 hotelId 呼叫服務獲取房間列表
+      this.targetHotel = this.HotelService.getTargethotel(this.hotelId);      
       this.rooms = this.HotelService.getTargethotelRoom(this.hotelId);
       
-      // 進行日誌輸出以確認是否成功獲取
       console.log('當前飯店 ID:', this.hotelId);
       console.log('飯店詳情:', this.targetHotel);
     } else {
@@ -59,6 +59,28 @@ export class HotelDetail implements OnInit, OnDestroy {
         console.log(`數量: ${result.quantity}`);
 
         // TODO: 這裡就是將選中的房型和方案加入購物車的邏輯
+        this.cart.push(result)
+        console.log(this.cart)
+
+        this.saveToLoaclStorage()
+        // this.getLocalStorage()
+  }
+
+  saveToLoaclStorage(){
+    localStorage.setItem('cartList', JSON.stringify(this.cart))
+  }
+
+  getLocalStorage(){
+    console.log(
+              localStorage.getItem('cartList')
+
+        )
+    const cartList = localStorage.getItem('cartList');
+    if (cartList) {
+      this.cartList = JSON.parse(cartList);
+      console.log(this.cartList)
+    }
+
   }
 
   ngOnDestroy(): void {
