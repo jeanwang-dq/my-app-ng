@@ -1,0 +1,37 @@
+@if (cartItems.length > 0) {
+    <div class="cart-container" >
+        <div class="cart-items">
+            @for (item of cartItems; track $index) {
+                <div class="cart-item">
+                    <span class="item-details">
+                        {{ item.quantity }} x {{ item.roomName }} - {{ item.planName }}
+                    </span>
+                    <span class="item-price">
+                        TWD {{ item.price * item.quantity | currency:'TWD':'symbol':'1.0-0' }}
+                    </span>
+                    <button class="remove-btn" (click)="removeItem(item, $index)">
+                        <i class="fas fa-times"></i> </button>
+                </div>
+            }
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-line total-rooms">
+                <span>您已選擇: {{ cartItems.length }} 間房</span>
+                <div class="summary-note">
+                含稅與其他費用
+            </div>
+            </div>
+            
+            <div class="summary-line total-amount">
+                <span class="total-label">總計:</span>
+                <span class="total-value">TWD {{ totalAmount | currency:'TWD':'symbol':'1.0-0' }}</span>
+            </div>
+            
+            
+            <button class="checkout-btn" (click)="goToCheckout()">
+                前往結帳
+            </button>
+        </div>
+    </div>
+}

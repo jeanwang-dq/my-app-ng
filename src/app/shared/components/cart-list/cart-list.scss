@@ -1,0 +1,111 @@
+.cart-container {
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: #fff;
+    // 垂直內邊距從 15px 減少到 10px，水平保持 20px
+    padding: 10px 20px; 
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+/* --- 購物車列表區塊 (上部) --- */
+.cart-items {
+    border-bottom: 1px solid #eee;
+    // 減少下方邊距和內邊距
+    padding-bottom: 8px; // 從 10px 減少
+    margin-bottom: 10px; // 從 15px 減少
+
+    .cart-item {
+        // 減少項目間的垂直內邊距
+        padding: 4px 0; // 從 6px 減少
+        font-size: 0.9em; // 略微縮小字體
+
+        .item-details {
+            flex-grow: 1;
+            padding-right: 15px;
+
+            /* 購物車項目名稱 (例如：海景雙人房 - 基本方案) */
+            // 可以針對房型名稱加粗或調整顏色
+            // &:first-child { font-weight: 500; } 
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: #666;
+            white-space: nowrap; /* 防止價格換行 */
+            margin-right: 10px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #e74c3c; /* 紅色 X */
+            cursor: pointer;
+            padding: 3px;
+            font-size: 0.7em;
+            
+            &:hover {
+                color: #c0392b;
+            }
+        }
+    }
+}
+
+/* --- 總計與結帳區塊 (下部) --- */
+.cart-summary {
+    .summary-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 3px;
+    }
+
+    /* 總房數選擇資訊 */
+    .total-rooms {
+        font-size: 1em;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 8px;
+    }
+
+    /* 總金額行 */
+    .total-amount {
+        .total-label {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #4a4a4a;
+        }
+        
+        .total-value {
+            font-size: 2em; /* 像圖片一樣放大 */
+            font-weight: bold;
+            color: #e74c3c; /* 紅色總金額 */
+        }
+    }
+
+    /* 稅費備註 */
+    .summary-note {
+        text-align: right;
+        font-size: 0.8em;
+        color: #777;
+        margin-bottom: 10px;
+    }
+
+    /* 前往結帳按鈕 */
+    .checkout-btn {
+        width: 100%;
+        background-color: #58969b; /* 圖片中的青藍色 */
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 15px 0;
+        font-size: 1.1em;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: #4a8286;
+        }
+    }
+}

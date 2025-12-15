@@ -1,10 +1,10 @@
 // src/app/features/hotel/room-type/room-type.component.ts
 
-import { Component, Input, Output, EventEmitter } from '@angular/core'; 
+import { Component, Input, Output, EventEmitter, input } from '@angular/core'; 
 import { IRooms, IPlan } from '../../../interface/IHotelList'; 
 import { PlanOption } from '../plan-option/plan-option'; 
 
-// 假設定義一個介面來傳遞選擇結果
+// 定義一個介面來傳遞選擇結果
 interface SelectionResult {
     roomId: number;
     plan: IPlan;
@@ -19,7 +19,12 @@ interface SelectionResult {
 })
 export class RoomType {
   
-  @Input() roomData!: IRooms; 
+  // @Input() roomData!: IRooms; 
+  // @Input() isSelected: boolean = false;
+  
+  // 使用 input()函數
+  roomData = input<IRooms>({} as any);
+  // 使用 @Output
   @Output() planSelected = new EventEmitter<SelectionResult>(); // ✨ 定義輸出事件
 
   constructor() { }

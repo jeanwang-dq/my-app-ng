@@ -12,12 +12,12 @@ export class HotelService {
         rooms: [
           {room_id: 201, name: '海景雙人房', imageUrl: 'assets/rooms/room_201.jpg', 
             plans: [
-              {plan_id: 20101, plan_name: '基本方案 (含早餐)', description: '包含每日雙人自助早餐。', final_price: 2000, },
-              {plan_id: 20102, plan_name: '一泊二食方案 (含早晚餐)', description: '包含每日雙人早餐及豐盛晚餐。', final_price: 3200, } ]},
+              {isSelected: false, plan_id: 20101, plan_name: '基本方案 (含早餐)', description: '包含每日雙人自助早餐。', final_price: 2000, },
+              {isSelected: false, plan_id: 20102, plan_name: '一泊二食方案 (含早晚餐)', description: '包含每日雙人早餐及豐盛晚餐。', final_price: 3200, } ]},
           {room_id: 202, name: '豪華雙人房', imageUrl: 'assets/rooms/room_202.jpg', 
             plans: [
-              {plan_id: 20201, plan_name: '基本方案 (含早餐)', description: '包含每日雙人自助早餐。', final_price: 3000, },
-              {plan_id: 20202, plan_name: '一泊二食方案 (含早晚餐)', description: '包含每日雙人早餐及豐盛晚餐。', final_price: 4200, }
+              {isSelected: false, plan_id: 20201, plan_name: '基本方案 (含早餐)', description: '包含每日雙人自助早餐。', final_price: 3000, },
+              {isSelected: false, plan_id: 20202, plan_name: '一泊二食方案 (含早晚餐)', description: '包含每日雙人早餐及豐盛晚餐。', final_price: 4200, }
           ]},
         ]},
       { hotel_id: 'h002', name: '海灣度假村', price: 5500, imageUrl: 'assets/hotel-list/hotel2.png', rating: 4.8 , location: '泰國',favorite:true,

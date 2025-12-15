@@ -1,29 +1,49 @@
 <div class="plan-option-card">
-    <div class="plan-header">
-        <span class="plan-type">{{ planData.plan_name }}</span> <span class="best-value-tag">最佳選擇</span> </div>
+  <div class="plan-header">
+    <span class="plan-type">{{ planData().plan_name }}</span>
+    @if (planData().plan_name === '基本方案') {
+    <span class="best-value-tag">最佳選擇</span>
+    }
+  </div>
 
-    <div class="plan-details">
-        <p class="plan-inclusion"><i class="fas fa-check-circle"></i> {{ planData.description }}</p>
-        <p class="cancellation-policy"><i class="fas fa-calendar-check"></i> 2024年12月25日前可免費取消</p>
-        <p class="meals-included"><i class="fas fa-utensils"></i> 含早餐</p> <a href="#" class="show-more">顯示更多 <i class="fas fa-chevron-down"></i></a>
+  <div class="plan-info-row">
+    <div class="plan-inclusions">
+      <p class="cancellation-policy">
+        <i class="fas fa-check-circle"></i> 2025年12月31日前可免費取消
+      </p>
+      <p class="meals-included"><i class="fas fa-utensils"></i> 含早餐</p>
+      @if (planData().plan_name === '一泊二食') {
+      <p class="meals-included"><i class="fas fa-utensils"></i> 含晚餐</p>
+      }
     </div>
 
-    <div class="plan-action">
-        <div class="price-info">
-            <span class="discount-tag">今日享3.1折</span> 
-            <span class="original-price">TWD {{ 12866 | number:'1.0-0' }}</span>
-            <span class="final-price">TWD {{ planData.final_price | number:'1.0-0' }}</span>
-            <span class="price-note">每晚價格(含稅)</span>
-        </div>
-        
-        <div class="selection-controls">
-            <label for="quantity-{{planData.plan_id}}" class="sr-only">房數</label>
-            <select id="quantity-{{planData.plan_id}}" class="quantity-select" [(ngModel)]="selectedQuantity">
-                @for (q of [1,2,3,4,5]; track q) {
-                    <option [value]="q">{{ q }}</option>
-                }
-            </select>
-            <button class="select-btn" (click)="selectPlan()">選擇</button>
-        </div>
+    <div class="plan-price-action">
+      <div class="price-info">
+        <!-- <span class="discount-tag">今日享3.1折</span>  -->
+        <!-- <span class="original-price">TWD {{ 12866 | number:'1.0-0' }}</span> -->
+        <span class="final-price">TWD {{ planData().final_price | number : '1.0-0' }}</span>
+        <span class="price-note">每晚價格(含稅)</span>
+      </div>
+
+      @if (!planData().isSelected) {
+      <div class="selection-controls">
+        <label for="quantity-{{ planData().plan_id }}" class="sr-only">房數</label>
+        <select
+          id="quantity-{{ planData().plan_id }}"
+          class="quantity-select"
+          [(ngModel)]="selectedQuantity"
+        >
+          @for (q of [1,2,3,4,5]; track q) {
+          <option [value]="q">{{ q }}</option>
+          }
+        </select>
+        <button class="select-btn" (click)="selectPlan(planData().plan_id)">選擇</button>
+      </div>
+      } @else {
+      <button class="selected-btn" (click)="cancelSelection()">
+        已選 {{ selectedQuantity }} 間
+      </button>
+      }
     </div>
+  </div>
 </div>

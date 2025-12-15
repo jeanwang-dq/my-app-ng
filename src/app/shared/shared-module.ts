@@ -6,13 +6,15 @@ import { Header } from './components/header/header';
 // ✨ 導入新增的元件 (假設路徑正確)
 import { RoomType } from './components/room-type/room-type'; 
 import { PlanOption } from './components/plan-option/plan-option';
-import { FormsModule } from '@angular/forms'; 
+import { CartList } from './components/cart-list/cart-list'; 
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
     Header,
     RoomType,
-    PlanOption 
+    PlanOption,
+    CartList 
   ],
   imports: [
     CommonModule,
@@ -25,6 +27,7 @@ import { FormsModule } from '@angular/forms';
     RouterModule,
     RoomType,
     PlanOption,
+    CartList,
   ]
 })
 export class SharedModule { }
