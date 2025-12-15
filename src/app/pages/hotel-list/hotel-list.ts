@@ -26,14 +26,10 @@ export class HotelList implements OnInit, OnDestroy {
     console.log('飯店列表元件已載入');
   }
 
-  // clickBtn(hotel_id: number){
-  //   const target = this.hotelServie.getTargethotelRoom(hotel_id) 
-  //   console.log(target);
-  // }
 
-  goToRoom(hotel_id: string) {
+  goToHotel(hotel_id: string) {
     this.router.navigate(['/', 'hotel', hotel_id]);
-    console.log('goToRoom btn clicked!')
+    console.log('goToHotel btn clicked!')
   }
   
 

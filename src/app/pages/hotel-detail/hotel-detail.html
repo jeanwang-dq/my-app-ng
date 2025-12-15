@@ -1,23 +1,23 @@
-@if (targetHotel) {
+@if (targetHotel()) {
     <div class="hotel-detail-container">
         <section class="main-image-section">
-            <img [src]="targetHotel.imageUrl" [alt]="targetHotel.name" class="main-hotel-image">
+            <img [src]="targetHotel().imageUrl" [alt]="targetHotel().name" class="main-hotel-image">
             
         </section>
 
         <section class="hotel-info-section">
             <div class="hotel-name-and-rating">
-                <h1>{{ targetHotel.name }}</h1>
+                <h1>{{ targetHotel().name }}</h1>
                 <div class="rating-and-reviews">
-                    <span class="rating-score">{{ targetHotel.rating | number:'1.0-1' }}</span>
+                    <span class="rating-score">{{ targetHotel().rating | number:'1.0-1' }}</span>
                     <span class="rating-text">好極了</span>
-                    <span class="reviews-count">{{ targetHotel.hotel_id === 'h001' ? '208 則評論' : '查看評論' }}</span> 
+                    <span class="reviews-count">{{ targetHotel().hotel_id === 'h001' ? '208 則評論' : '查看評論' }}</span> 
                     <i class="fas fa-chevron-right review-arrow"></i>
                 </div>
             </div>
             <div class="hotel-location">
                 <i class="fas fa-map-marker-alt location-icon"></i>
-                <span>{{ targetHotel.location }}</span>
+                <span>{{ targetHotel().location }}</span>
                 <span class="distance-info">, 距查詢地點 0.6km</span>
             </div>
         </section>
@@ -27,7 +27,7 @@
         <section class="room-options-scroll">
             <h3>選擇您的房型與方案</h3>
             
-            @for (room of targetHotel.rooms; track room.room_id) {
+            @for (room of targetHotel().rooms; track room.room_id) {
                 <app-room-type 
                     [roomData]="room"
                     (planSelected)="handlePlanSelection($event)"
@@ -37,6 +37,17 @@
                 <p>此飯店目前沒有可預訂的房型。</p>
             }
         </section>
+        <section class="bottom-height"> 
+
+        </section>
+        <footer class="cart-footer">
+            <app-cart-list 
+                [cartItems]="cart" 
+                (remove)="handleRemoveItem($event)"
+                (checkout)="handleCheckout()"
+            >
+            </app-cart-list>
+        </footer>
     </div>
 } @else {
     <p>正在載入或未找到飯店資訊...</p>

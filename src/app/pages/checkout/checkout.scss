@@ -1,0 +1,131 @@
+/* src/app/pages/checkout/checkout.scss */
+
+.checkout-page-container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+    h2 {
+        color: #333;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-bottom: 20px;
+    }
+}
+
+/* --- 購物車摘要區塊樣式 --- */
+.cart-summary-section {
+    margin-bottom: 30px;
+    
+    h3 {
+        color: #555;
+        font-weight: 500;
+        margin-bottom: 15px;
+    }
+
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px dashed #eee;
+        
+        .room-info {
+            color: #666;
+        }
+        .price-info {
+            font-weight: bold;
+            color: #4a4a4a;
+        }
+    }
+
+    .total-display {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 0 5px;
+        font-size: 1.2em;
+        font-weight: bold;
+
+        .total-value {
+            color: #e74c3c;
+            font-size: 1.4em;
+        }
+    }
+    .tax-note {
+        text-align: right;
+        font-size: 0.85em;
+        color: #999;
+        margin-top: 0;
+    }
+}
+
+/* --- 訂購人表單區塊樣式 --- */
+.buyer-form-section {
+    h3 {
+        color: #555;
+        font-weight: 500;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+            
+            // 顯示表單錯誤時的邊框顏色
+            &.ng-invalid.ng-touched {
+                border-color: #e74c3c;
+            }
+        }
+    }
+
+    .error-message {
+        color: #e74c3c;
+        font-size: 0.85em;
+        margin-top: 5px;
+    }
+
+    .submit-order-btn {
+        width: 100%;
+        padding: 15px;
+        background-color: #58969b;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1.1em;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin-top: 20px;
+
+        &:hover:not([disabled]) {
+            background-color: #4a8286;
+        }
+
+        &[disabled] {
+            background-color: #a8a8a8;
+            cursor: not-allowed;
+        }
+    }
+    
+    .form-status {
+        text-align: center;
+        color: #e74c3c;
+        margin-top: 15px;
+    }
+}

@@ -1,0 +1,68 @@
+<div class="success-container">
+    @if (!orderFound) {
+        <div class="loading-state">
+            <h1>載入訂單失敗</h1>
+            <p>請確認您是否成功送出訂單。您可以返回首頁重新預訂。</p>
+        </div>
+    } @else {
+        <div class="header">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h1>訂房成功！感謝您的預訂！</h1>
+            <p>您的訂單已成功送出，訂房資訊已發送至您的電子信箱。</p>
+        </div>
+
+        <div class="order-summary-card">
+            <h2>訂單總覽</h2>
+            
+            <div class="info-group">
+                <span class="label">訂單編號:</span>
+                <span class="value order-id">{{ orderData?.orderId }}</span> 
+            </div>
+            <div class="info-group">
+                <span class="label">訂單日期:</span>
+                <span class="value">{{ orderData?.orderDate | date:'yyyy/MM/dd HH:mm' }}</span>
+            </div>
+            <div class="info-group total-amount-line">
+                <span class="label">應付總額:</span>
+                <span class="value final-price">TWD {{ orderData?.total | currency:'TWD':'symbol':'1.0-0' }}</span>
+            </div>
+        </div>
+
+        <button class="toggle-btn" (click)="toggleDetails()">
+            訂房詳情 <i class="fas" [class.fa-chevron-up]="showDetails" [class.fa-chevron-down]="!showDetails"></i>
+        </button>
+        
+        @if (showDetails) {
+            <div class="order-details-content">
+                
+                <div class="detail-card">
+                    <h3>訂購人資料</h3>
+                    <div class="info-group"><span class="label">姓名:</span> <span class="value">{{ orderData?.buyer?.buyerName }}</span></div>
+                    <div class="info-group"><span class="label">手機:</span> <span class="value">{{ orderData?.buyer?.phoneNumber }}</span></div>
+                    <div class="info-group"><span class="label">信箱:</span> <span class="value">{{ orderData?.buyer?.email }}</span></div>
+                </div>
+                
+                <div class="detail-card">
+                    <h3>預訂房間詳情 ({{ orderData?.items?.length }} 間房)</h3>
+                    @if (orderData && orderData.items && orderData.items.length > 0) {
+                        <div class="room-list">
+                            @for (item of orderData.items; track $index) {
+                                <div class="room-item">
+                                    <span class="room-name">{{ item.roomName }}</span>
+                                    <span class="plan-info">{{ item.planName }}</span>
+                                    <span class="quantity">x {{ item.quantity }}</span>
+                                    <span class="item-price">TWD {{ item.price * item.quantity | currency:'TWD':'symbol':'1.0-0' }}</span>
+                                </div>
+                            }
+                        </div>
+                    } @else {
+                        <p style="color:#e74c3c;">找不到房間預訂詳情。</p>
+                    }
+                </div>
+
+            </div>
+        }
+
+        <button class="back-home-btn" routerLink="/">返回首頁</button>
+    }
+</div>

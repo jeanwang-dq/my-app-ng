@@ -1,0 +1,87 @@
+<div class="checkout-page-container">
+    <h2>訂單結帳</h2>
+    
+    <div class="cart-summary-section">
+        <h3>您的訂單 ({{ cartItems.length }} 間房)</h3>
+        
+        <div class="cart-list">
+            @for (item of cartItems; track $index) {
+                <div class="cart-item">
+                    <span class="room-info">
+                        {{ item.quantity }} x {{ item.roomName }} - {{ item.planName }}
+                    </span>
+                    <span class="price-info">
+                        TWD {{ item.price * item.quantity | currency:'TWD':'symbol':'1.0-0' }}
+                    </span>
+                </div>
+            }
+        </div>
+        
+        <div class="total-display">
+            <span>總金額:</span>
+            <span class="total-value">
+                TWD {{ totalAmount | currency:'TWD':'symbol':'1.0-0' }}
+            </span>
+        </div>
+        <p class="tax-note">含稅與其他費用</p>
+    </div>
+    
+    <hr>
+    
+    <div class="buyer-form-section">
+        <h3>訂購人資訊</h3>
+        
+        <form [formGroup]="buyerForm" (ngSubmit)="submintOrder()">
+            
+            <div class="form-group">
+                <label for="buyerName">訂購人</label>
+                <input id="buyerName" type="text" formControlName="buyerName">
+                @if (buyerForm.get('buyerName')?.hasError('required') && (buyerForm.get('buyerName')?.dirty || buyerForm.get('buyerName')?.touched)) {
+                    <div class="error-message">
+                        請輸入訂購人姓名。
+                    </div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="phoneNumber">手機</label>
+                <input id="phoneNumber" type="tel" formControlName="phoneNumber" placeholder="格式: 09xxxxxxxx">
+                @if (buyerForm.get('phoneNumber')?.invalid && (buyerForm.get('phoneNumber')?.dirty || buyerForm.get('phoneNumber')?.touched)) {
+                    <div class="error-message">
+                        @if (buyerForm.get('phoneNumber')?.hasError('required')) {
+                            <span>請輸入手機號碼。</span>
+                        }
+                        @if (buyerForm.get('phoneNumber')?.hasError('pattern')) {
+                            <span>手機格式不正確 (需為 09 開頭的 10 位數字)。</span>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="email">電子信箱</label>
+                <input id="email" type="email" formControlName="email">
+                @if (buyerForm.get('email')?.invalid && (buyerForm.get('email')?.dirty || buyerForm.get('email')?.touched)) {
+                    <div class="error-message">
+                        @if (buyerForm.get('email')?.hasError('required')) {
+                            <span>請輸入電子信箱。</span>
+                        }
+                        @if (buyerForm.get('email')?.hasError('email')) {
+                            <span>信箱格式不正確。</span>
+                        }
+                    </div>
+                }
+            </div>
+
+            <button type="submit" [disabled]="!buyerForm.valid" class="submit-order-btn">
+                送出訂單
+            </button>
+        </form>
+        
+        @if (!buyerForm.valid) {
+            <p class="form-status">
+                **請完成表單，才能送出訂單。**
+            </p>
+        }
+    </div>
+</div>
